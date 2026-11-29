@@ -1,6 +1,6 @@
 # Lean 4: what is formalized, and what is not
 
-*2026-11-27. Toolchain `leanprover/lean4:v4.37.0-rc1`. **Expert verification required.** Verified so far with: Lean 4 (the H3 counterexample); two independent exact computer certificates; AI review of the type A proof (Claude Opus checker, Claude Fable adversary, Claude Sonnet arbiter; round 2: all three accept with zero issues). The type A theorem is not formalized in Lean.*
+*2026-11-27. Toolchain `leanprover/lean4:v4.37.0-rc1`. **Expert verification required.** Verified so far with: Lean 4 (the H3 counterexample); two independent exact computer certificates; AI review of the type A proof (Claude Opus as line-by-line referee, Claude Fable as adversarial referee, Claude Sonnet as third referee; round 2: all three accept with zero issues). The type A theorem is not formalized in Lean.*
 
 ## Summary
 

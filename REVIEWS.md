@@ -5,10 +5,10 @@
 ## Current status
 
 - **The type $A$ proof and its type $B$ consequence passed review.** The process: two AI referees on different models review the full written proof blind. If they do not both accept with zero issues, the issues are fixed, and three referees (the two plus a third, on a third model) review the fixed version. At least two of the three must accept with zero issues, and any major issue blocks.
-  - **Round 1** (commit `4101231` of the private working repository). Claude Opus checker: minor, 5 issues, about citations, the record, and how the dependence on Gaetz–Gao was handled; none affected the mathematics, and all 5 were fixed. Claude Fable adversary: accept, 0 issues. The main fix was an appendix that proves Gaetz–Gao Cor. 1.2 in full from textbook facts, so the proof no longer has an outside hypothesis.
-  - **Round 2** (commit `599cc84`). Claude Opus checker, Claude Fable adversary and Claude Sonnet arbiter: all three accept with zero issues.
+  - **Round 1** (commit `4101231` of the private working repository). Claude Opus (line-by-line referee): minor, 5 issues, about citations, the record, and how the dependence on Gaetz–Gao was handled; none affected the mathematics, and all 5 were fixed. Claude Fable (adversarial referee): accept, 0 issues. The main fix was an appendix that proves Gaetz–Gao Cor. 1.2 in full from textbook facts, so the proof no longer has an outside hypothesis.
+  - **Round 2** (commit `599cc84`). Claude Opus, Claude Fable and Claude Sonnet (line-by-line, adversarial and third referee): all three accept with zero issues.
 - **The counterexample write-up has not had a referee review.** This covers the hand proof of the $H_3$ case, the certificates and the Lean files; their checks are listed below.
-- **Expert verification required.** Verified so far with: Lean 4 (the H3 counterexample); two independent exact computer certificates; AI review of the type A proof (Claude Opus checker, Claude Fable adversary, Claude Sonnet arbiter; round 2: all three accept with zero issues). The type A theorem is not formalized in Lean.
+- **Expert verification required.** Verified so far with: Lean 4 (the H3 counterexample); two independent exact computer certificates; AI review of the type A proof (Claude Opus as line-by-line referee, Claude Fable as adversarial referee, Claude Sonnet as third referee; round 2: all three accept with zero issues). The type A theorem is not formalized in Lean.
 
 ## Other checks (these are not referee reviews)
 

@@ -1,10 +1,10 @@
-VERDICT C1 (2026-11-27): (1) type A ALIVE: Lemma K plus the per-condition up-set argument give l_inv(w) <= disp(w) <= rank (proposed; uses Gaetz–Gao Cor. 1.2 and Lemma 3.1); exhaustive S_3..S_10 with two implementations, 0 failures (numerical). (2) types B/D ALIVE, formula open: B_n ancestors equal type-A ancestors in S_2n (proposed; numerical B3..B6), so l_inv^B <= 2n-1; least admissible statistic G has max G = rank for B2..B8 and max G <= rank for D4..D7 (numerical); no closed formula; D8 not finished. (3) R4 ALIVE: no violation; exact max m = rank in H3, F4, H4, E6, E7 (numerical, two methods for E7); E8 not computed.
+Summary (2026-11-27): (1) type A, route viable: Lemma K plus the per-condition up-set argument give l_inv(w) <= disp(w) <= rank (proposed; uses Gaetz–Gao Cor. 1.2 and Lemma 3.1); exhaustive S_3..S_10 with two implementations, 0 failures (numerical). (2) types B/D, route viable, formula open: B_n ancestors equal type-A ancestors in S_2n (proposed; numerical B3..B6), so l_inv^B <= 2n-1; least admissible statistic G has max G = rank for B2..B8 and max G <= rank for D4..D7 (numerical); no closed formula; D8 not finished. (3) R4, route viable: no violation; exact max m = rank in H3, F4, H4, E6, E7 (numerical, two methods for E7); E8 not computed.
 
-# Plan C1 lab notes (hart-rowley-ancestor, stage 3, re-scoped option C)
+# Lab notes: types A, B, D and the statistic m (2026-11-27)
 
-Explorer run of 2026-11-27. Everything below is working notes. Status words as in CLAUDE.md. Nothing is committed. All computations are exact integer computations (permutations, inversion counts, bitmasks); none uses floating point except the sign test of positive roots over Z[phi] in `npcox.py`, which is exact in effect because roots have bounded integer coefficients (the test is only used to split roots into positive and negative, and the group orders reproduce).
+Exploration of 2026-11-27. Everything below is working notes, with a status word on each claim. All computations are exact integer computations (permutations, inversion counts, bitmasks); none uses floating point except the sign test of positive roots over Z[phi] in `npcox.py`, which is exact in effect because roots have bounded integer coefficients (the test is only used to split roots into positive and negative, and the group orders reproduce).
 
-Conventions (as in BRIEF.md 1.2): u <=_R w iff l(w) = l(u) + l(u^-1 w) (u is a prefix of w); a(w) the longest involution prefix; rem(w) = a(w)^-1 w; l_inv(w) = 1 + l_inv(rem w). Permutations act on the left of values: for w in S_N, s_i w swaps the VALUES i, i+1, and w s_i swaps the POSITIONS i, i+1. disp(w) = max_i |w(i) - i|.
+Conventions: u <=_R w iff l(w) = l(u) + l(u^-1 w) (u is a prefix of w); a(w) the longest involution prefix; rem(w) = a(w)^-1 w; l_inv(w) = 1 + l_inv(rem w). Permutations act on the left of values: for w in S_N, s_i w swaps the VALUES i, i+1, and w s_i swaps the POSITIONS i, i+1. disp(w) = max_i |w(i) - i|.
 
 ## 1. Type A: the rank bound
 
@@ -48,9 +48,9 @@ Write r = rem(w), a = a(w), D = disp(w) >= 1. We show disp(r) < D; then inductio
 5. So |r(p) - p| <= D - 1 for all p: disp(r) < D. QED.
 
 Remarks.
-- The argument does **not** need a single z that lowers all extremal entries at once (Lemma A′ of BRIEF P2). Each extremal entry is handled by its own involution prefix, and the up-set property of each single condition C_p^D transfers the conclusion to a(w). This is the "per-condition" form of lead L5; it applies to any statistic of the form f(x) = max_k [x in U_k] with each U_k a union of up-sets, provided each up-set can be escaped by one involution prefix.
-- Lemma K is elementary and could be formalised in Lean (permutations of Fin N, inversion sets); GG1/GG2 and the rank-matrix criterion are not in Mathlib (see BRIEF P2 Lean note).
-- Sharpness: disp is the least Bruhat-monotone upper bound of l_inv for A3–A6 (BRIEF L4), so Theorem A is the strongest statement of its kind.
+- The argument does **not** need a single z that lowers all extremal entries at once (an earlier candidate lemma). Each extremal entry is handled by its own involution prefix, and the up-set property of each single condition C_p^D transfers the conclusion to a(w). This is the "per-condition" form of an earlier lead; it applies to any statistic of the form f(x) = max_k [x in U_k] with each U_k a union of up-sets, provided each up-set can be escaped by one involution prefix.
+- Lemma K is elementary and could be formalised in Lean (permutations of Fin N, inversion sets); GG1/GG2 and the rank-matrix criterion are not in Mathlib.
+- Sharpness: disp is the least Bruhat-monotone upper bound of l_inv for A3–A6 (earlier exploratory computation), so Theorem A is the strongest statement of its kind.
 
 ### 1.4 Type A computations
 
@@ -65,11 +65,11 @@ Remarks.
 | iota_p <=_B a(w) (GG1 instance) | S_3 .. S_7 | `typeA_gg.py` (tableau criterion) | 0 failures | numerical (exact) |
 | random / banded permutations, N = 20..60 | see 1.5 | I2 | see 1.5 | numerical (exact) |
 
-l_inv distributions reproduce BRIEF 1.3 exactly (A2..A9).
+l_inv distributions reproduce the earlier exploratory values exactly (A2..A9).
 
 ### 1.5 Large exhaustive and random runs
 
-- S_10 exhaustive, I2 (Gaetz–Gao sweeps, 2335 s): a not involution 0, a not prefix 0, disp not decreasing 0, l_inv > disp 0, max l_inv 9, distribution 1, 9495, 202154, 842763, 1138044, 719549, 384272, 200818, 95572, 36132 (identical to I1 and to BRIEF/big.py). `compare_A.py`: **0 mismatches between I1 and I2 on all 3,628,800 ancestors** (and on S_3..S_9).
+- S_10 exhaustive, I2 (Gaetz–Gao sweeps, 2335 s): a not involution 0, a not prefix 0, disp not decreasing 0, l_inv > disp 0, max l_inv 9, distribution 1, 9495, 202154, 842763, 1138044, 719549, 384272, 200818, 95572, 36132 (identical to I1 and to big.py). `compare_A.py`: **0 mismatches between I1 and I2 on all 3,628,800 ancestors** (and on S_3..S_9).
 - Proof replay (`typeA_replay.py 7`): for every extremal pair of S_3..S_7 (7176 in S_7), iota_p <=_B a(w) (GG1), rem(w) <=_B iota_p w (GG2) and the conclusions of step 3 hold: 0 failures.
 - Random uniform permutations (I2 + Lemma K, `typeA_gg.py random`): N = 20 (3000), 30 (2000), 40 (1000), 60 (300): 0 failures of (D), (I), (K); max l_inv 19, 29, 37, 47 (= N-1 for N = 20, 30).
 - Banded permutations (disp <= b, random adjacent-transposition walks): (N, b) = (20, 4), (40, 6), (60, 10): 0 failures; max l_inv = 4, 6, 10 = b, so the bound l_inv <= disp is attained far below the rank.
@@ -83,11 +83,11 @@ View B_n inside S_{2n} as the signed permutations of -n < ... < -1 < 1 < ... < n
 - l_A(w) = 2 l_B(w) - neg(w), neg(w) = #{i > 0 : w(i) < 0} (long roots of B_n correspond to pairs of transpositions, short roots to single ones). Checked for every w in B2..B6 (`b_weak_restrict.py`, 0 failures).
 - Weak orders agree: for u, w in B_n, u <=_R w in B_n iff u <=_R w in S_{2n}. Proof sketch (proposed): l(uv) = l(u) + l(v) - 2|C| with C = I_R(u) ∩ I_L(v), and the same identity holds for the count of short roots, neg(uv) = neg(u) + neg(v) - 2|C_short|. So A-additivity 2 l_B(uv) - neg(uv) = (2 l_B(u) - neg(u)) + (2 l_B(v) - neg(v)) reads 4|C| = 2|C_short|, forcing C = ∅, i.e. B-additivity; the converse is immediate. Checked on all pairs of B2..B4 and 250,000 pairs of B5, B6 (biased towards prefixes), 0 mismatches.
 - Hence a_B(w) = a_A(w): a_A(w) is unique, so it is fixed by the automorphism, so it lies in B_n and is an involution prefix in B_n; by GG1 in S_{2n} it is Bruhat-above every involution prefix, Bruhat order on B_n is induced from S_{2n} (Björner–Brenti Cor. 8.1.9), and Bruhat order is graded by l_B, so it is the longest B-involution prefix. Checked directly: a_B = a_A and l_inv^B = l_inv^A for every element of B3..B6 (`bd_vs_A.py`, 0 mismatches). For D_n this is false (D4: 55 ancestor mismatches; D_n is not a fixed-point subgroup of S_{2n} in the same way).
-- **Consequence (proposed, given Theorem A):** l_inv^{B_n}(w) = l_inv^{A_{2n-1}}(w) <= disp_{S_{2n}}(w) <= 2n - 1. This is the "partial result" of BRIEF P4, now with a proof route. The rank bound n needs a better statistic.
+- **Consequence (proposed, given Theorem A):** l_inv^{B_n}(w) = l_inv^{A_{2n-1}}(w) <= disp_{S_{2n}}(w) <= 2n - 1. This is the partial result aimed at earlier, now with a proof route. The rank bound n needs a better statistic.
 
 ### 2.2 The least admissible statistic G
 
-G = least function with G(e) = 0, Bruhat-monotone, G(w) >= 1 + G(rem w) (`npcox.py: envelope_G`, numpy, exact; agrees with `coxsp.py` on B2..B5). Any Bruhat-monotone statistic that decreases at every ancestor step is >= G, so **max G <= rank is necessary and sufficient for the "monotone statistic" route** (BRIEF P4 kill rule).
+G = least function with G(e) = 0, Bruhat-monotone, G(w) >= 1 + G(rem w) (`npcox.py: envelope_G`, numpy, exact; agrees with `coxsp.py` on B2..B5). Any Bruhat-monotone statistic that decreases at every ancestor step is >= G, so **max G <= rank is necessary and sufficient for the "monotone statistic" route** (the decisive test for this route).
 
 | Group | order | max l_inv | max G | rank | G - negmax (counts) | Status |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -99,7 +99,7 @@ G = least function with G(e) = 0, Bruhat-monotone, G(w) >= 1 + G(rem w) (`npcox.
 | D5 | 1920 | 5 | 5 | 5 | | numerical (exact) |
 | D6 | 23040 | 5 | 5 | 6 | | numerical (exact) |
 | D7 | 322560 | 7 | 7 | 7 | | numerical (exact) |
-| D8 | 5160960 | 7 | not computed (run stopped at the orchestrator's request, host overloaded) | 8 | | open |
+| D8 | 5160960 | 7 | not computed (run stopped, host overloaded) | 8 | | open |
 
 So the route stays alive through B8 and D7, but G has no closed formula yet.
 
@@ -110,7 +110,7 @@ So the route stays alive through B8 and D7, but G has no closed formula yet.
 | negmax(w) = max_i { abs(w(i) - i) if w(i) > 0; max(i, abs(w(i))) if w(i) < 0 } (signed one-line, Bruhat-monotone: it is a max over NE-quadrant conditions in S_{2n}) | **refuted** as a step-decreasing statistic: 2 step failures in B4, 36 in B5; also l_inv > negmax for 2 elements of B4 (e.g. w = (2,4,-3,1): l_inv = 4, negmax = 3) | `bd_cands.py` |
 | G restricted to bigrassmannian elements, f*(x) = max G(beta) over bigrassmannian beta <= x | refuted in B4 (2 step failures); G is **not** of "max over single cells" form | `bd_explore.py` |
 | G vs negmax | in B5..B7: G - negmax is 0 or 1; in B8 it reaches 2 (2304 elements), so no 'negmax + 0/1 correction' formula can be uniform in n; in D_n the difference takes values -1, 0, +1 | `bd_G.py` |
-| BRIEF's earlier candidates (half displacement, unsigned + sign flag, S_2n displacement) | already refuted or too weak (BRIEF §4, L6) | — |
+| Earlier candidates (half displacement, unsigned + sign flag, S_2n displacement) | already refuted or too weak (earlier exploration) | — |
 
 Obstructions (minimal elements of {G >= k} with negmax < k), B6 (`bd_exceptional.py`): (1,5,-3,2,4,6), (2,4,-3,1,5,6) [k=4]; (1,2,6,-4,3,5), (1,6,-4,2,3,5), (2,4,5,-3,1,6), (1,3,5,-4,2,6) [k=5]; (2,4,5,6,-3,1), (1,3,5,6,-4,2), (1,2,4,6,-5,3), (2,4,6,-5,-1,3) [k=6]. All but the last have length 2k - 1. D6 has a single one: (5,-4,-2,1,3,6) with G = 5. A formula for G must add +1 exactly above these patterns; the type-A proof template (one involution prefix per up-set) would then need a Lemma K for each pattern.
 
@@ -126,19 +126,19 @@ m(w) computed by two methods in `r4.py`: (A) exact Bellman–Ford relaxation ove
 | H4 | 4 | 14400 | 7 | 4 (distribution 1, 571, 6878, 6828, 122) | 0 | A + B (CERT: 4) | numerical (exact); agrees with CERT.md |
 | E6 | 6 | 51840 | 8 | 6 | 0 | A + B (CERT: 6) | numerical (exact); agrees with CERT.md |
 | E7 | 7 | 2903040 | 9 | **7** (distribution 1, 10207, 467170, 2126334, 294496, 4666, 162, 4) | 0 | A (5 sweeps, 123,130,795 prefix pairs) + B (exact m on all 10,997 elements with l_inv > 7: max 6; agreement A = B on 3000 of them) | numerical (exact), two methods agree |
-| E8 | 8 | 696729600 | >= 9 | not computed | — | `e8_search.py` written (involutions by conjugacy closure of the w0(J), per-element R4 test) but stopped before output at the orchestrator's request; exhaustive search infeasible here (BRIEF P3) | open |
+| E8 | 8 | 696729600 | >= 9 | not computed | — | `e8_search.py` written (involutions by conjugacy closure of the w0(J), per-element R4 test) but stopped before output; exhaustive search infeasible here | open |
 | A_n, n <= 9 | n | | n | n | 0 | m <= l_inv <= n (exhaustive l_inv) and m(s_1...s_n) = n; method A exact for A4..A6 (max m = n) | numerical (exact) |
 | B_n, n <= 8 | n | | n | n | 0 | m <= l_inv <= n (exhaustive l_inv) and m(s_0...s_{n-1}) = n; method A exact for B4, B5 | numerical (exact) |
-| D_n, n <= 8 | n | | 3,5,5,7,7 | D4 3, D5 5, D6 5 (method A); D7, D8 <= 7 | 0 | method A for D4..D6; m <= l_inv <= rank (exhaustive l_inv, BRIEF/big.py and npcox) for D7, D8 | numerical (exact) |
+| D_n, n <= 8 | n | | 3,5,5,7,7 | D4 3, D5 5, D6 5 (method A); D7, D8 <= 7 | 0 | method A for D4..D6; m <= l_inv <= rank (exhaustive l_inv, big.py and npcox) for D7, D8 | numerical (exact) |
 
 (Lower bounds m(c) = n for the path-order Coxeter elements of A_n, B_n: the word s_1 s_2 ... s_n has no commuting adjacent letters and no repeated letter, so it is the only reduced word; its prefixes s_1...s_k (k >= 2) are not involutions; so the only length-additive involution factorization is into single letters. Status: proposed (elementary).)
 
-### 3.2 Scope-gate note: odd–even transposition sort (checked)
+### 3.2 Scope note: odd–even transposition sort (checked)
 Odd–even transposition sort writes w in S_N as a length-additive product of its non-empty rounds; each round is a product of commuting adjacent transpositions, hence an involution. This gives m(w) <= N = rank + 1 in type A. `oddeven_check.py` (S_3..S_7, `out/oddeven_check.json`): the sort needs N rounds for some w (max rounds 3, 4, 5, 6, 7 = rank + 1; 1, 3, 24, 77, 868 elements need rank + 1 rounds), while max l_inv = rank in each case. So the observation (m <= rank + 1) is true but weaker by one than Theorem A (m <= l_inv <= rank, proposed; numerical through S_10). No conflict. Status: numerical (exact).
 
 ## 4. Commands run
 
-All from `targets/hart-rowley-ancestor/plans/C1/` (python 3.12.10, numpy 2.5.5; python-flint and sympy not needed: every computation is integer/permutation arithmetic). Logs in `out/`.
+All run from the folder of these notes (copied here as `work-in-progress/`) (python 3.12.10, numpy 2.5.5; python-flint and sympy not needed: every computation is integer/permutation arithmetic). Logs in `out/`.
 
 | Command | Output | Result | Status |
 | --- | --- | --- | --- |
@@ -157,14 +157,14 @@ All from `targets/hart-rowley-ancestor/plans/C1/` (python 3.12.10, numpy 2.5.5; 
 | `python r4.py T n full|both` (H3, F4, H4, E6, E7, A4..A6, B4, B5, D4..D6, I2(3..20)) | `out/r4_*.log`, `out/R4_*_m.npy` | no R4 violation | numerical (exact) |
 | `python e8_search.py 1 150` | none (stopped) | not run to completion | open |
 
-Engines: `typeA_dp.py` (I1), `typeA_gg.py` (I2), `coxsp.py` (pure python, small groups), `npcox.py` (numpy, whole groups up to ~10^7). None of them imports code from `../../scripts/` or `../../cert/`. Gaetz–Gao source: `src_gg/` (arXiv e-print of 2610.22857v1, fetched 2026-11-27; `separable3.tex` read in full).
+Engines: `typeA_dp.py` (I1), `typeA_gg.py` (I2), `coxsp.py` (pure python, small groups), `npcox.py` (numpy, whole groups up to ~10^7). None of them imports code from the `scripts/` or `cert/` folders. Gaetz–Gao source: `src_gg/`, not included here (arXiv e-print of 2610.22857v1, fetched 2026-11-27; `separable3.tex` read in full).
 
 ## 5. Next steps
 
-1. **Type A to the Prover** (stage 4): Lemma K + section 1.3 is a complete argument modulo Gaetz–Gao Cor. 1.2 and the complementation step of their Lemma 3.1 (unrefereed preprint; the complementation step is short and could be re-proved inline). Certifier: archive the S_<=10 two-implementation agreement. Formaliser: Lemma K is pure permutation combinatorics and a reasonable Lean target; the Bruhat parts are not in Mathlib.
-2. **Type B**: the problem is now "l_inv^A(w) <= n for centrally symmetric w in S_2n". Find a formula for G (data: G - negmax in {0,1}; the obstruction patterns of 2.3) and then a Lemma K per obstruction pattern; or find a different family of up-sets. Second Explorer run on P4 is justified (route alive, max G = rank through n = 8).
+1. **Type A: write the full proof.** Lemma K + section 1.3 is a complete argument modulo Gaetz–Gao Cor. 1.2 and the complementation step of their Lemma 3.1 (unrefereed preprint; the complementation step is short and could be re-proved inline). Certificates: archive the S_<=10 two-implementation agreement. Lean: Lemma K is pure permutation combinatorics and a reasonable Lean target; the Bruhat parts are not in Mathlib.
+2. **Type B**: the problem is now "l_inv^A(w) <= n for centrally symmetric w in S_2n". Find a formula for G (data: G - negmax in {0,1}; the obstruction patterns of 2.3) and then a Lemma K per obstruction pattern; or find a different family of up-sets. A second exploration of this route is justified (max G = rank through n = 8).
 3. **Type D**: no reduction to type A (ancestors differ); needs its own statistic; max G <= rank through D8.
-4. **R4**: holds everywhere computed; E8 exhaustively needs the C program of BRIEF P3 (not attempted).
+4. **R4**: holds everywhere computed; E8 exhaustively needs a dedicated compiled program (not attempted).
 
 ### 3.1 Notes on R4
 - In every exceptional group the maximum of m equals the rank exactly (H3 3, F4 4, H4 4, E6 6, E7 7), while the greedy l_inv exceeds it. The maximisers are not Coxeter elements in E6, E7 (Coxeter elements reach only 5 and 6); shortest E7 maximiser (0-based Bourbaki word) 6 5 4 3 2 1 3 4 0 2 3 1, length 12.

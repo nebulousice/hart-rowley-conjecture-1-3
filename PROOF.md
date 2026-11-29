@@ -1,6 +1,6 @@
 # Hart–Rowley Conjecture 1.3 fails in $H_3$, $F_4$, $H_4$ and $E_6$: the full argument
 
-*Write-up of 2026-11-27. **Expert verification required.** Verified so far with: Lean 4 (the H3 counterexample); two independent exact computer certificates; AI review of the type A proof (Claude Opus checker, Claude Fable adversary, Claude Sonnet arbiter; round 2: all three accept with zero issues). The type A theorem is not formalized in Lean. The counterexample argument in this document has not had a referee review.*
+*Write-up of 2026-11-27. **Expert verification required.** Verified so far with: Lean 4 (the H3 counterexample); two independent exact computer certificates; AI review of the type A proof (Claude Opus as line-by-line referee, Claude Fable as adversarial referee, Claude Sonnet as third referee; round 2: all three accept with zero issues). The type A theorem is not formalized in Lean. The counterexample argument in this document has not had a referee review.*
 
 **Priority.** This is not the first refutation. S. Levinstein refuted Conjecture 1.3 first, in public, on 2026-11-27 ([Zenodo 10.5281/zenodo.24581942](https://doi.org/10.5281/zenodo.24581942); [s66lem/conjectures PR #15](https://github.com/s66lem/conjectures/pull/15)), with counterexamples in $H_3$, $F_4$ and $E_6$. This document is an independent verification. See [`LITERATURE_CHECK.md`](LITERATURE_CHECK.md).
 

@@ -1,6 +1,6 @@
 # Hart–Rowley Conjecture 1.3: counterexamples in $`H_3`$, $`F_4`$, $`H_4`$ and $`E_6`$, and a proof in type $`A`$
 
-*Write-up of 2026-11-27. **Expert verification required.** Verified so far with: Lean 4 (the H3 counterexample); two independent exact computer certificates; AI review of the type A proof (Claude Opus checker, Claude Fable adversary, Claude Sonnet arbiter; round 2: all three accept with zero issues). The type A theorem is not formalized in Lean.*
+*Write-up of 2026-11-27. **Expert verification required.** Verified so far with: Lean 4 (the H3 counterexample); two independent exact computer certificates; AI review of the type A proof (Claude Opus as line-by-line referee, Claude Fable as adversarial referee, Claude Sonnet as third referee; round 2: all three accept with zero issues). The type A theorem is not formalized in Lean.*
 
 > **In one line:** Hart and Rowley conjectured that every element of a finite Coxeter group splits greedily into at most "rank" many involutions. S. Levinstein refuted this first, in public. This repository checks the refutation independently: a hand proof and a Lean proof for $`H_3`$, and exact maxima computed by two independent programs for $`H_3`$, $`F_4`$, $`H_4`$ and $`E_6`$. It also proves that the conjecture does hold in type $`A`$, that is, for the symmetric groups.
 
@@ -29,7 +29,7 @@ larger than the ranks $3$, $4$, $4$, $6$. So Conjecture 1.3 of S. B. Hart and P.
 **Priority.** This is **not the first refutation.**
 - **Salem Levinstein refuted Conjecture 1.3 first**, in public, on 2026-11-27: Zenodo preprint [10.5281/zenodo.24581942](https://doi.org/10.5281/zenodo.24581942) (created 08:30 UTC) and [s66lem/conjectures PR #15](https://github.com/s66lem/conjectures/pull/15) (merged 08:32 UTC). That report gives counterexamples in $`H_3`$, $`F_4`$ and $`E_6`$, the maxima $`M(H_3)=4`$, $`M(F_4)=5`$, $`M(E_6)=8`$, the bound $`M(E_7)\ge 8`$, and a Lean 4 proof for $`H_3`$.
 - Our computations were made **independently**, on the same day, in a private repository, without knowledge of Levinstein's report. They confirm Levinstein's values for $`H_3`$, $`F_4`$ and $`E_6`$ with two independent exact programs. [`LITERATURE_CHECK.md`](LITERATURE_CHECK.md) gives the timeline and a side-by-side comparison.
-- Three values here are not in Levinstein's report: $`M(H_4)=7`$ (computer-verified), $`M(E_7)=9`$ and $`M(E_8)\ge 9`$ (both numerical only). Our literature search of 2026-11-27 did not find them in any other source either. This is a search result, not a priority claim.
+- Three values here are not in Levinstein's report: $`M(H_4)=7`$ (computer-verified), $`M(E_7)=9`$ and $`M(E_8)\ge 9`$ (both numerical only). Our literature search of 2026-11-27 did not find them in any other source either.
 - Conjecture 1.2 (uniqueness of the ancestor) was proved for every Coxeter group by C. Gaetz and Y. Gao, *Separable elements and Bruhat orders*, [arXiv:2610.22857](https://arxiv.org/abs/2610.22857) (2026-10-16). So the hypothesis of Conjecture 1.3 holds. Our counterexamples do not rely on their theorem: we check uniqueness directly.
 - The conjectures are Hart and Rowley's. They reported a Magma verification that includes $`H_3`$, $`H_4`$, $`F_4`$ and $`E_6`$; our computations contradict that report for these four groups.
 
@@ -85,10 +85,10 @@ The same reduction fails in type $D$, already in $`D_3`$. For the signed permuta
 **Verification.**
 - **Certificates:** three exact runs on 2026-11-27, Python 3.12.10, standard library only, all ending in `PASS` ([`cert/`](cert/), [`REPRODUCE.md`](REPRODUCE.md)).
 - **Lean 4:** the $`H_3`$ counterexample and the whole $`H_3`$ table are checked by the kernel, with standard axioms only. The identification of the Lean model with $`H_3`$ uses the cited fact that $`H_3`$ has order 120 ([`LEAN.md`](LEAN.md)).
-- **Reviews:** the type $A$ proof and its type $B$ consequence passed AI review (round 2: Claude Opus checker, Claude Fable adversary and Claude Sonnet arbiter all accept with zero issues). The counterexample write-up has not had a referee review; its checks are the certificates and the Lean proof above ([`REVIEWS.md`](REVIEWS.md)).
-- **Expert verification required.** Verified so far with: Lean 4 (the H3 counterexample); two independent exact computer certificates; AI review of the type A proof (Claude Opus checker, Claude Fable adversary, Claude Sonnet arbiter; round 2: all three accept with zero issues). The type A theorem is not formalized in Lean.
+- **Reviews:** the type $A$ proof and its type $B$ consequence passed AI review (round 2: Claude Opus, Claude Fable and Claude Sonnet, as line-by-line, adversarial and third referee, all accept with zero issues). The counterexample write-up has not had a referee review; its checks are the certificates and the Lean proof above ([`REVIEWS.md`](REVIEWS.md)).
+- **Expert verification required.** Verified so far with: Lean 4 (the H3 counterexample); two independent exact computer certificates; AI review of the type A proof (Claude Opus as line-by-line referee, Claude Fable as adversarial referee, Claude Sonnet as third referee; round 2: all three accept with zero issues). The type A theorem is not formalized in Lean.
 
-**How it was made.** Anthropic's Claude models, run as an automated system, did the exploration, the proofs, the certificates, the Lean files and this write-up. The repository owner runs it. The computations ran on a single Windows PC.
+**How it was made.** Anthropic's Claude models did the exploration, the proofs, the certificates, the Lean files and this write-up, directed by the author. The computations ran on a single Windows PC.
 
 ## Where to start
 
@@ -192,4 +192,5 @@ Rows 10 and 11 are proved (see the section on type $A$). Rows 12–14 are work i
 - The conjectures: S. B. Hart and P. J. Rowley.
 - The first refutation of Conjecture 1.3: Salem Levinstein.
 - The proof of Conjecture 1.2: Christian Gaetz and Yibo Gao.
-- This repository: AI agents built on Anthropic's Claude models, in an automated pipeline run by the repository owner.
+- This repository (the independent verification, the computations, the Lean check and the type A proof): the author, with AI assistance (Anthropic's Claude models).
+- Disclosure: Human researcher assisted by AI systems during search, proof drafting, and verification. Internally audited and computationally verified, externally unrefereed.

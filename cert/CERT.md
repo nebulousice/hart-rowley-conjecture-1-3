@@ -1,8 +1,8 @@
-AGREEMENT, NO DEFINITIONAL MISMATCH. The source's definitions (arXiv:2502.00777v1 TeX) admit one reading, which reproduces the source's own A6 example and its Coxeter-element results. Under that reading, two new independent exact implementations agree with each other and with the Strategist on the witness and on the maxima. Conjecture 1.3 as stated fails in H3 (maximum involution length 4, 3 elements) and in F4 (maximum 5, 50 elements). Status proposed for the ledger: **certified** (HR-W, HR-T). The H3 statement is also kernel-checked in Lean, modulo the cited fact |W(H3)| = 120. (Certifier run 2026-11-27)
+AGREEMENT, NO DEFINITIONAL MISMATCH. The source's definitions (arXiv:2502.00777v1 TeX) admit one reading, which reproduces the source's own A6 example and its Coxeter-element results. Under that reading, two new independent exact implementations agree with each other and with the exploratory scripts on the witness and on the maxima. Conjecture 1.3 as stated fails in H3 (maximum involution length 4, 3 elements) and in F4 (maximum 5, 50 elements). Proposed status: **certified** (HR-W, HR-T). The H3 statement is also kernel-checked in Lean, modulo the cited fact |W(H3)| = 120. (certification run of 2026-11-27)
 
-# Certification: Hart–Rowley Conjecture 1.3 (stage 5)
+# Certification: Hart–Rowley Conjecture 1.3
 
-Target `hart-rowley-ancestor`. Certifier run on 2026-11-27, commit `d72b9ae3fc7c652864d9506640a3899a12394442`; the `cert/` files are uncommitted, and their sha256 hashes are in each `.out` header. Nothing was committed or pushed.
+Certification run on 2026-11-27, at commit `d72b9ae3fc7c652864d9506640a3899a12394442` of the working repository; the `cert/` files were not yet committed there, and their sha256 hashes are in each `.out` header.
 
 ## Claim ids
 
@@ -14,11 +14,11 @@ Target `hart-rowley-ancestor`. Certifier run on 2026-11-27, commit `d72b9ae3fc7c
 
 ## (a) Definitions audit (HR-D)
 
-**Source read.** The arXiv e-print of 2502.00777v1 was fetched on 2026-11-27 (gzip sha256 `95ec26a3106271e2a2d11575b327060c9d823dc897b24dc13794c458a2cf7c81`, `Involution-prefixes.tex` sha256 `85e2195ad1bd66fc15828e6725448d29df040776e78b02e421b298a72b35de05`, 169 lines) and read in full. The journal version (Arch. Math. 2026) is still unread, as recorded in GATE.md and BRIEF.md §2.
+**Source read.** The arXiv e-print of 2502.00777v1 was fetched on 2026-11-27 (gzip sha256 `95ec26a3106271e2a2d11575b327060c9d823dc897b24dc13794c458a2cf7c81`, `Involution-prefixes.tex` sha256 `85e2195ad1bd66fc15828e6725448d29df040776e78b02e421b298a72b35de05`, 169 lines) and read in full. The journal version (Arch. Math. 2026) was not read.
 
 **The definitions are explicit and admit one reading:**
 
-1. *Prefix* (§1, verbatim in GATE.md): u is a prefix of w if some reduced word r1…rn of w has r1…rk as a reduced word of u. The abstract restates this as "w = uv for some v in W such that ℓ(w) = ℓ(u) + ℓ(v)". Prefixes are therefore **left** factors.
+1. *Prefix* (§1): u is a prefix of w if some reduced word r1…rn of w has r1…rk as a reduced word of u. The abstract restates this as "w = uv for some v in W such that ℓ(w) = ℓ(u) + ℓ(v)". Prefixes are therefore **left** factors.
 2. *Ancestor*: the unique involution prefix of maximal length.
 3. *Decomposition*: w = a1⋯ak with a_i = a(a_i⋯a_k). So a1 = a(w), and the recursion runs on a1⁻¹w = a2⋯ak: the ancestor is **peeled on the left**, and the recursion continues on the right-hand remainder. The involution length is k.
 4. "Weak (left) Bruhat order" is only the name of the order whose lower intervals [1,w] are the prefix sets. This is Björner–Brenti's ≤_R, the same convention Gaetz–Gao use. The naming does not change the objects.
@@ -63,14 +63,14 @@ The two implementations below share no code with each other or with `scripts/`.
 | Involution test | p∘p = id on root permutations | M² = I on matrices, cross-checked against word reversal (0 mismatches) |
 | Ancestor | brute force over all involutions, uniqueness checked | first level below w containing an involution, uniqueness checked |
 
-**Results (identical in both runs, and identical to the Strategist's `scripts/out/`):**
+**Results (identical in both runs, and identical to the exploratory runs in `scripts/out/`):**
 - H3:
   - |W| = 120, 31 involutions, maximum length 15, ancestor uniqueness failures 0;
   - ℓ_inv distribution (0..4) = 1, 31, 52, 33, 3; max 4; 3 elements > 3;
   - the violators are r2r1r2r1r3r2r1 (= the witness), r2r1r3r2r1r2r3 and r1r2r1r2r1r3r2r1, with decompositions (r2r1r2)(r1r3)(r2)(r1), (r2r1r3r2)(r1)(r2)(r3) and (r1r2r1r2r1)(r3)(r2)(r1).
 - Witness w = r2r1r2r3r1r2r1:
   - ℓ(w) = 7;
-  - its 9 prefixes are exactly those listed in BRIEF.md §1.3 step 2;
+  - its 9 prefixes are exactly those listed in the working brief (§1.3, step 2);
   - its involution prefixes are exactly r2 and r2r1r2;
   - its decomposition is (r2r1r2)(r1r3)(r2)(r1), with factor lengths 3, 2, 1, 1; r1r3 = r3r1;
   - ℓ_inv = 4.
@@ -88,8 +88,8 @@ The two implementations below share no code with each other or with `scripts/`.
 **Agreement on the witness and on the H3 and F4 maxima: YES.** Disagreements: none.
 
 **Coverage note.**
-- H4 is cross-checked by both new implementations. The run also agrees with the Strategist's `scripts/big.py`.
-- E6 has two implementations: the primary here and the Strategist's numpy engine `scripts/big.py` (already listed in the BRIEF), and their numbers agree exactly. My definition-level cross-check was too slow for E6: the walk down from elements near w0 visits very large levels. That run was stopped after more than 20 minutes and is not archived. E7 (10997 violators, M = 9) and the bound M(E8) ≥ 9 were **not** re-certified in this run. They rest on one whole-group implementation plus the single-element checker `scripts/check_word.py`, so they remain *numerical*.
+- H4 is cross-checked by both new implementations. The run also agrees with the exploratory script `scripts/big.py`.
+- E6 has two implementations: the primary here and the exploratory numpy engine `scripts/big.py`, and their numbers agree exactly. The definition-level cross-check was too slow for E6: the walk down from elements near w0 visits very large levels. That run was stopped after more than 20 minutes and is not archived. E7 (10997 violators, M = 9) and the bound M(E8) ≥ 9 were **not** re-certified in this run. They rest on one whole-group implementation plus the single-element checker `scripts/check_word.py`, so they remain *numerical*.
 
 ## (c) Archived runs
 
@@ -108,7 +108,7 @@ Other files:
 - `run_cert.sh` writes the headers.
 - `hr_lean_gen.py` generates `lean/Pipeline/HartRowley/Data.lean`. That file holds untrusted hints only; every entry is re-verified in Lean.
 
-## Certified constants (for the Consolidator)
+## Certified constants
 
 - H3 (r1 –5– r2 – r3):
   - M(H3) = 4; #{w : ℓ_inv(w) > 3} = 3;
@@ -119,10 +119,10 @@ Other files:
   - distribution 1, 139, 374, 396, 192, 50;
   - witness r3r4r1r2r3r2r1 = (r1r3)(r2r4)(r3)(r2)(r1).
 - H4: M = 7, 1746 elements > 4, distribution 1, 571, 2854, 5032, 4196, 1567, 173, 6. Certified by both new implementations.
-- E6: M = 8, 160 elements > 6, distribution 1, 891, 6664, 15236, 16850, 9622, 2416, 150, 10. Certified by the primary here together with the Strategist's `big.py`.
+- E6: M = 8, 160 elements > 6, distribution 1, 891, 6664, 15236, 16850, 9622, 2416, 150, 10. Certified by the primary here together with the exploratory script `big.py`.
 - Not certified here: E7 (M = 9, 10997) and E8 (M ≥ 9).
 
-## Lean (for the Formaliser)
+## Lean
 
 **`scripts/lean_check.sh HartRowley`: PASS** (`lean_check.out`).
 - Files: `lean/Pipeline/HartRowley/{Main,Data}.lean`, plus one import line in `lean/Pipeline.lean`.
@@ -132,7 +132,7 @@ Other files:
   - the module alone (`lake build Pipeline.HartRowley.Main`) took 141 s;
   - the full `lean_check` took 47 min on the shared, heavily loaded host. Of that, "Built Pipeline" took 1650 s, and the axioms step re-elaborates Main.lean;
   - later builds are cached unless `Main.lean` or `Data.lean` change.
-- The working repository's HEAD advanced to `5bb7344` during the run (commits by others); the archived header records this.
+- The working repository's HEAD advanced to `5bb7344` during the run (other commits); the archived header records this.
 
 What the kernel checks:
 - `relations_H3`: the three root permutations satisfy the H3 Coxeter relations, with exact orders.
@@ -145,4 +145,4 @@ What the kernel checks:
 
 The definitions in Lean are literal: prefix ⇔ ℓ(u)+ℓ(u⁻¹w)=ℓ(w), with ℓ the word length.
 
-**One cited fact, not formalized:** |W(H3)| = 120 (Humphreys §2.11). With the checked relations it makes r_i ↦ s_i an isomorphism W(H3) ≅ G, so word length in G is the Coxeter length. Upgrading this to Mathlib's `CoxeterMatrix.H₃` via `CoxeterSystem.lift` needs a proof that the lift is injective (for example, from the order of `H₃.Group`). Note that Mathlib's H₃ uses a different labelling of the 5-edge. This is left to the Formaliser.
+**One cited fact, not formalized:** |W(H3)| = 120 (Humphreys §2.11). With the checked relations it makes r_i ↦ s_i an isomorphism W(H3) ≅ G, so word length in G is the Coxeter length. Upgrading this to Mathlib's `CoxeterMatrix.H₃` via `CoxeterSystem.lift` needs a proof that the lift is injective (for example, from the order of `H₃.Group`). Note that Mathlib's H₃ uses a different labelling of the 5-edge. This is not done here.

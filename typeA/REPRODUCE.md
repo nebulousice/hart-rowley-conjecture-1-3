@@ -13,7 +13,7 @@ cd typeA
 tectonic -X compile paper.tex
 ```
 
-Expected: `paper.pdf`, 18 pages, with no errors, no undefined references or citations, and no overfull boxes. (Built on 2026-11-27 and rebuilt on 2026-11-28 with Tectonic; the only console line besides progress notes was a harmless `Fontconfig error: Cannot load default config file` on Windows.)
+Expected: `paper.pdf`, 18 pages, with no errors, no undefined references or citations, and no overfull boxes. (Built on 2026-11-27 and rebuilt on 2026-11-28 and, after a wording revision of the introduction, on 2026-11-29, with Tectonic; the only console line besides progress notes was a harmless `Fontconfig error: Cannot load default config file` on Windows.)
 
 ## 2. The corroboration scripts
 

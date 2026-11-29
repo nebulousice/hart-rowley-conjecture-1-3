@@ -60,6 +60,6 @@ Status words: **proved** means a complete written argument that passed independe
 - The first public refutation of Conjecture 1.3: Salem Levinstein, *Counterexamples to the Hart–Rowley Involution-Length Conjecture in Finite Coxeter Groups*, Zenodo preprint, 2026-11-27, [doi:10.5281/zenodo.24581942](https://doi.org/10.5281/zenodo.24581942). Hart and Rowley reported a computer check of Conjectures 1.2 and 1.3 for the irreducible finite Coxeter groups of order below 100,000 (their §3); Levinstein notes that this check is incorrect for Conjecture 1.3 in $`H_3`$, $`F_4`$ and $`E_6`$.
 - Textbook facts: A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Graduate Texts in Mathematics 231, Springer, 2005, [doi:10.1007/3-540-27596-7](https://doi.org/10.1007/3-540-27596-7).
 
-We make no claim of priority or novelty.
+The proofs of Theorems A and B are by the author, with AI assistance (see the disclosure at the top of this page).
 
 The companion note in the parent directory ([`../README.md`](../README.md), [`../paper.tex`](../paper.tex)) verifies Levinstein's $`H_3`$ counterexample independently, with a Lean 4 proof under [`../lean/`](../lean/).
